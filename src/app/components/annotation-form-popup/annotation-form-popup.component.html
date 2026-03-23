@@ -1,0 +1,37 @@
+<div class="annotation-form-popup">
+  <div class="annotation-form-popup__colors">
+    @for (color of colors(); track color) {
+      <button
+        class="annotation-form-popup__swatch"
+        [class.annotation-form-popup__swatch--active]="selectedColor === color"
+        [style.background-color]="color"
+        (click)="selectColor(color)"
+        type="button"
+      ></button>
+    }
+  </div>
+
+  <textarea
+    class="annotation-form-popup__input"
+    [(ngModel)]="note"
+    placeholder="Добавьте примечание…"
+    rows="3"
+  ></textarea>
+
+  <div class="annotation-form-popup__actions">
+    <button
+      class="annotation-form-popup__btn annotation-form-popup__btn--save"
+      (click)="onSave()"
+      type="button"
+    >
+      Сохранить
+    </button>
+    <button
+      class="annotation-form-popup__btn annotation-form-popup__btn--cancel"
+      (click)="onCancel()"
+      type="button"
+    >
+      Отмена
+    </button>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+.annotation-form-popup {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 14px;
+  min-width: 260px;
+  max-width: 320px;
+
+  &__colors {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+
+    &--active {
+      border-color: #1a1a2e;
+      transform: scale(1.15);
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 60px;
+    color: #1f2937;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: #4361ee;
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  &__btn {
+    flex: 1;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &--save {
+      background-color: #4361ee;
+      color: #fff;
+
+      &:hover {
+        background-color: #3a56d4;
+      }
+    }
+
+    &--cancel {
+      background-color: #f3f4f6;
+      color: #374151;
+
+      &:hover {
+        background-color: #e5e7eb;
+      }
+    }
+  }
+}

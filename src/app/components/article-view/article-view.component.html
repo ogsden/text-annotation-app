@@ -1,0 +1,60 @@
+﻿@if (article) {
+  <div class="article-view">
+    <header class="article-view__header">
+      <button class="article-view__back-btn" type="button" (click)="onBack()">
+        ← К списку
+      </button>
+      <button class="article-view__edit-btn" type="button" (click)="onEdit()">
+        Редактировать
+      </button>
+    </header>
+
+    <h1 class="article-view__title">{{ article.title }}</h1>
+
+    <div class="article-view__content" #contentEl (mouseup)="onTextMouseUp()">
+      @for (segment of segments; track $index) {
+        @if (segment.annotations.length > 0) {
+          <span
+            class="article-view__segment article-view__segment--annotated"
+            [style]="getSegmentStyle(segment)"
+            (mouseenter)="onSegmentMouseEnter($event, segment)"
+            (mouseleave)="onSegmentMouseLeave()"
+          >{{ segment.text }}</span>
+        } @else {
+          <span class="article-view__segment">{{ segment.text }}</span>
+        }
+      }
+
+      @if (activeTooltip) {
+        <div
+          class="article-view__tooltip-anchor"
+          [style.top.px]="tooltipPosition.top"
+          [style.left.px]="tooltipPosition.left"
+          (mouseenter)="onTooltipMouseEnter()"
+          (mouseleave)="onTooltipMouseLeave()"
+        >
+          <app-annotation-tooltip
+            [annotation]="activeTooltip"
+            (deleteAnnotation)="onDeleteAnnotation($event)"
+            (tooltipMouseEnter)="onTooltipMouseEnter()"
+            (tooltipMouseLeave)="onTooltipMouseLeave()"
+          />
+        </div>
+      }
+
+      @if (showAnnotationForm) {
+        <div
+          class="article-view__form-anchor"
+          [style.top.px]="formPosition.top"
+          [style.left.px]="formPosition.left"
+        >
+          <app-annotation-form-popup
+            [colors]="colors"
+            (save)="onSaveAnnotation($event)"
+            (cancel)="onCancelAnnotation()"
+          />
+        </div>
+      }
+    </div>
+  </div>
+}

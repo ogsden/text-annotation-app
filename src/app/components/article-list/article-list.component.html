@@ -1,0 +1,44 @@
+<div class="article-list">
+  <header class="article-list__header">
+    <h1 class="article-list__title">Статьи</h1>
+    <button class="article-list__create-btn" (click)="onCreate()">
+      Создать статью
+    </button>
+  </header>
+
+  @if (articles$ | async; as articles) {
+    @if (articles.length === 0) {
+      <p class="article-list__empty">Статей пока нет. Создайте первую!</p>
+    } @else {
+      <ul class="article-list__items">
+        @for (article of articles; track article.id) {
+          <li class="article-list__item" (click)="onView(article.id)">
+            <div class="article-list__item-info">
+              <h2 class="article-list__item-title">{{ article.title }}</h2>
+              <p class="article-list__item-preview">
+                {{ getPreview(article.content) }}
+              </p>
+              <time class="article-list__item-date">
+                {{ article.updatedAt | date: 'dd.MM.yyyy HH:mm' }}
+              </time>
+            </div>
+            <div class="article-list__item-actions">
+              <button
+                class="article-list__action-btn article-list__action-btn--edit"
+                (click)="onEdit(article.id, $event)"
+              >
+                Редактировать
+              </button>
+              <button
+                class="article-list__action-btn article-list__action-btn--delete"
+                (click)="onDelete(article.id, $event)"
+              >
+                Удалить
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

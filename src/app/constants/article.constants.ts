@@ -1,0 +1,1 @@
+export const ARTICLE_PREVIEW_MAX_LENGTH = 120;

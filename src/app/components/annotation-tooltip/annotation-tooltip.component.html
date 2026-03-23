@@ -1,0 +1,20 @@
+<div
+  class="annotation-tooltip"
+  (mouseenter)="tooltipMouseEnter.emit()"
+  (mouseleave)="tooltipMouseLeave.emit()"
+>
+  <span
+    class="annotation-tooltip__color"
+    [style.background-color]="annotation().color"
+  ></span>
+  <p class="annotation-tooltip__note">
+    {{ annotation().note || 'Без примечания' }}
+  </p>
+  <button
+    class="annotation-tooltip__delete"
+    (click)="onDelete($event)"
+    type="button"
+  >
+    ✕
+  </button>
+</div>

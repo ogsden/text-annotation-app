@@ -1,0 +1,48 @@
+<div class="article-form">
+  <h1 class="article-form__heading">
+    {{ isEditMode ? 'Редактирование статьи' : 'Новая статья' }}
+  </h1>
+
+  <form class="article-form__form" (ngSubmit)="onSave()">
+    <label class="article-form__label">
+      <span class="article-form__label-text">Заголовок</span>
+      <input
+        class="article-form__input"
+        type="text"
+        [(ngModel)]="title"
+        name="title"
+        placeholder="Введите заголовок…"
+        required
+      />
+    </label>
+
+    <label class="article-form__label">
+      <span class="article-form__label-text">Содержание</span>
+      <textarea
+        class="article-form__textarea"
+        [(ngModel)]="content"
+        name="content"
+        placeholder="Введите текст статьи…"
+        rows="14"
+        required
+      ></textarea>
+    </label>
+
+    <div class="article-form__actions">
+      <button
+        class="article-form__btn article-form__btn--primary"
+        type="submit"
+        [disabled]="!title.trim() || !content.trim()"
+      >
+        {{ isEditMode ? 'Сохранить' : 'Создать' }}
+      </button>
+      <button
+        class="article-form__btn article-form__btn--secondary"
+        type="button"
+        (click)="onCancel()"
+      >
+        Отмена
+      </button>
+    </div>
+  </form>
+</div>
